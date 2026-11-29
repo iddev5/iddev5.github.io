@@ -3,52 +3,12 @@ import Socials from "./Socials.astro";
 import Navigation from "./Navigation.astro";
 ---
 
-<div
-  class="paragraph w-[100%] border-dashed border-zinc-300/20 text-center md:text-left"
->
-  <div
-    class="flex flex-col items-center gap-[15px] pt-15 grayscale md:flex-row"
-  >
-    <!-- <img src="./Ayush.jpg" width="200" height="200" /> -->
-    <div>
-      <h1 class="py-6 text-2xl font-semibold md:text-5xl">
-        Ayush Bardhan Tripathy
-      </h1>
-
-      <!-- <p class="text-justify">
-        I am Ayush Bardhan Tripathy, a programmer, tech enthusiast and a student
-        at VSSUT, Burla currently pursuing B.Tech in Computer Science and
-        Engineering (Third year).
-      </p> -->
-
-      <div class="flex-col gap-0 md:flex md:flex-row md:gap-5">
-        <Navigation />
-        <div class="flex justify-center">
-          <Socials />
-        </div>
-      </div>
-    </div>
+<header class="border-b border-border pb-6 pt-8 sm:pt-12">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-3">
+    <h1 class="text-xl font-medium tracking-tight sm:text-2xl">
+      Ayush Bardhan Tripathy
+    </h1>
+    <Socials />
   </div>
-  <!-- <p>
-    I contribute to open source projects. I'm interested in Web Development,
-    Backend Technologies, Operating Systems, Compilers, Frameworks, WebAssembly,
-    Embedded Systems and much more.
-  </p> -->
-
-  <!-- <img
-    style={{ backgroundColor: "transparent" }}
-    src="https://raw.githubusercontent.com/iddev5/iddev5.github.io/refs/heads/snake/github-contribution-grid-snake-ocean.svg"
-  /> -->
-</div>
-
-<style>
-  img {
-    background-color: white;
-    border-radius: 20px;
-    transition: transform 0.3s;
-  }
-
-  img:hover {
-    transform: scale(1.05);
-  }
-</style>
+  <Navigation />
+</header>

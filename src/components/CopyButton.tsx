@@ -12,20 +12,17 @@ export default function CopyButton() {
       onClick={async () => {
         await navigator.clipboard.writeText(window.location.href);
         setCopied(true);
-
         setTimeout(() => setCopied(false), 2000);
       }}
-      aria-label="copy url button"
-      title={copied ? "copied" : "copy url"}
-      className="flex"
+      aria-label="Copy link to this post"
+      title={copied ? "Copied" : "Copy link"}
+      className="inline-flex size-6 items-center justify-center text-muted transition-colors hover:text-accent"
     >
-      <a href=""></a>
-      <IconCheck
-        className={`${copied ? "size-6 opacity-100" : "size-0 opacity-0"} animation stroke-foreground animation stroke-2`}
-      />
-      <IconLink
-        className={`${copied ? "size-0 opacity-0" : "size-6 opacity-100"} animation stroke-foreground animation stroke-1 hover:stroke-2`}
-      />
+      {copied ? (
+        <IconCheck className="size-5 stroke-2" />
+      ) : (
+        <IconLink className="size-5 stroke-1" />
+      )}
     </button>
   );
 }

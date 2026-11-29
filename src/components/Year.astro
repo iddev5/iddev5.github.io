@@ -2,16 +2,16 @@
 const { years } = Astro.props;
 ---
 
-<div class="flex flex-wrap gap-3 pt-3">
+<div class="flex flex-wrap gap-2 pt-4">
   {
     years.map((year: string) => (
       <a
         href={`/posts/archive/${year}/1`}
         class:list={[
-          "button animation",
-          Astro.url.pathname.startsWith(`/archive/${year}`)
-            ? "text-background bg-accent font-semibold"
-            : "",
+          "button",
+          Astro.url.pathname.startsWith(`/posts/archive/${year}`)
+            ? "button-active"
+            : undefined,
         ]}
       >
         {year}

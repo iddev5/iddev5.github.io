@@ -1,9 +1,8 @@
 ---
 export interface Props {
-  title: string;
-  description: string;
-  author: string;
-  url: string;
+  title?: string;
+  description?: string;
+  author?: string;
   pubDate?: Date;
 }
 
@@ -13,9 +12,13 @@ import Seo from "../components/Seo.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import "../styles/global.css";
-import GridTopRight from "../assets/icons/grid-top-right.svg";
 
-const { title, description, author, url, pubDate } = Astro.props;
+const {
+  title = "Ayush (iddev)",
+  description = "Personal home page of iddev.",
+  author = "Ayush Bardhan Tripathy",
+  pubDate,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -25,7 +28,7 @@ const { title, description, author, url, pubDate } = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <link rel="icon" type="image/png" href="/iddev.png" />
     <meta name="generator" content={Astro.generator} />
-    <Seo {title} {description} {author} {url} {pubDate} />
+    <Seo {title} {description} {author} {pubDate} />
     <script is:inline>
       const saved = localStorage.getItem("theme");
       const prefersDark = window.matchMedia(
@@ -40,18 +43,11 @@ const { title, description, author, url, pubDate } = Astro.props;
       async
       src="//gc.zgo.at/count.js"></script>
   </head>
-  <body>
-    <div>
-      <!-- <GridTopRight class="absolute bottom-0 left-0 z-[0] w-full opacity-25" /> -->
-
-      <div class="m-auto w-[80%] md:w-[60%]">
-        <Header />
-      </div>
-      <!-- <main class="main-margin bg-background relative z-1 min-h-svh border-black/10 border-1 rounded-2xl"> -->
-      <main class="z-100 m-auto min-h-screen w-[80%] md:w-[60%]">
-        <slot />
-      </main>
-      <!-- <Footer /> -->
-    </div>
+  <body class="shell">
+    <Header />
+    <main class="flex-1 py-10 sm:py-12">
+      <slot />
+    </main>
+    <Footer />
   </body>
 </html>

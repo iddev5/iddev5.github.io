@@ -8,28 +8,22 @@ const tags = [
   ...new Set(
     blogs
       .filter((blog) => !blog.data.draft)
-      .map((blog) => blog.data.tags)
-      .flat(),
+      .flatMap((blog) => blog.data.tags),
   ),
 ].sort();
 ---
 
-<BaseLayout>
-  <h1 class="sub-heading">Tags</h1>
-  <ul class="mx-8 my-3 gap-3 space-y-3">
+<BaseLayout title="Tags">
+  <h1 class="page-title">Tags</h1>
+  <ul class="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3">
     {
-      tags.map((tag) => {
-        return (
-          <li>
-            <a
-              href={`/tags/${tag}/1`}
-              class="paragraph hover:text-accent animation"
-            >
-              {tag}
-            </a>
-          </li>
-        );
-      })
+      tags.map((tag) => (
+        <li>
+          <a href={`/tags/${tag}/1`} class="button w-full justify-center">
+            {tag}
+          </a>
+        </li>
+      ))
     }
   </ul>
 </BaseLayout>

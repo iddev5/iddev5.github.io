@@ -2,43 +2,42 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout>
-  <div class="center w-[90%]">
-    <div id="patent" class="flex items-center gap-8">
-      <a href="/research#patent" class="heading">Patent & Design</a>
-    </div>
-    <ol class="flex flex-col gap-8">
-      <li>
-        <div>
-          Debadutta Patra, <span class="font-bold">Ayush Bardhan Tripathy</span
-          >, Bibhu Prasad Kar, Sanghamitra Pradhan, Pratikshya Mahakud, <span
-            style="font-style: italic"
-            >"IoT-Based Water Microplastic Detection Device"</span
+<BaseLayout title="Research">
+  <div class="space-y-12">
+    <section id="patent" class="space-y-4 scroll-mt-8">
+      <h2 class="section-title">
+        <a href="/research#patent" class="hover:text-accent">Patent &amp; Design</a>
+      </h2>
+      <ol class="space-y-4 text-muted">
+        <li>
+          Debadutta Patra, <span class="text-foreground">Ayush Bardhan Tripathy</span
+          >, Bibhu Prasad Kar, Sanghamitra Pradhan, Pratikshya Mahakud, <em
+            class="text-foreground">"IoT-Based Water Microplastic Detection Device"</em
           >
-        </div>
-        Design Patent, India, Application No.: 476840-001
-      </li>
+          <span class="mt-1 block text-sm">Design Patent, India, Application No.: 476840-001</span>
+        </li>
+        <li>
+          Debadutta Patra, <span class="text-foreground">Ayush Bardhan Tripathy</span
+          >, Bibhu Prasad Kar, <em class="text-foreground">"Milk Quality Detection Equipment"</em>
+          <span class="mt-1 block text-sm">Utility Patent (Published), India, Application No.: 20253104743</span>
+        </li>
+      </ol>
+    </section>
 
-      <li>
-        <div>
-          Debadutta Patra, <span class="font-bold">Ayush Bardhan Tripathy</span
-          >, Bibhu Prasad Kar, <span style="font-style: italic"
-            >"Milk Quality Detection Equipment"</span
-          >
-        </div>
-        Utility Patent (Published), India, Application No.: 20253104743
-      </li>
-    </ol>
-
-    <div id="misc" class="flex items-center gap-8">
-      <a href="/research#misc" class="heading">Misc</a>
-    </div>
-    <div>
-      JSON file of The Bhagavad Gita (Annie Besant, 4th Edition) containing
-      Sanskrit and English verses, organised by chapter (discourse).
-      <a href="https://github.com/iddev5/bhagavad-gita-besant" class="underline"
-        >Source</a
-      >
-    </div>
+    <section id="misc" class="space-y-4 scroll-mt-8">
+      <h2 class="section-title">
+        <a href="/research#misc" class="hover:text-accent">Misc</a>
+      </h2>
+      <p class="text-muted">
+        JSON file of The Bhagavad Gita (Annie Besant, 4th Edition) containing
+        Sanskrit and English verses, organised by chapter (discourse).
+        <a
+          href="https://github.com/iddev5/bhagavad-gita-besant"
+          class="link"
+          target="_blank"
+          rel="noopener noreferrer">Source</a
+        >
+      </p>
+    </section>
   </div>
 </BaseLayout>

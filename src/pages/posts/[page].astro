@@ -6,13 +6,6 @@ import Pagination from "../../components/Pagination.astro";
 import type { BlogType } from "../../content.config";
 import Year from "../../components/Year.astro";
 
-const blogs = await getCollection("blogs");
-const years = [
-  ...new Set(
-    blogs.map((blog: BlogType) => new Date(blog.data.date).getFullYear()),
-  ),
-];
-
 export async function getStaticPaths({
   paginate,
 }: {
@@ -27,21 +20,21 @@ export async function getStaticPaths({
 }
 
 const { page } = Astro.props as { page: { data: BlogType[] } };
+const allBlogs: BlogType[] = await getCollection("blogs");
+const years = [
+  ...new Set(
+    allBlogs.map((blog) => new Date(blog.data.date).getFullYear()),
+  ),
+];
 ---
 
-<BaseLayout>
-  <div class="flex items-center gap-8">
-    <a href="/posts/1" class="heading">Posts</a>
-    <Year years={years} />
+<BaseLayout title="Posts">
+  <h1 class="page-title">Posts</h1>
+  <Year years={years} />
+  <div class="mt-6 text-sm">
+    <a href="/tags" class="link">Browse tags</a>
   </div>
-  <a
-    href="/tags"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/tags") ? "text-accent" : "",
-    ]}>Browse tags</a
-  >
-  <ul class="my-3 space-y-3">
+  <ul class="mt-6">
     {
       page.data.map((blog: BlogType) => (
         <li>
@@ -54,7 +47,6 @@ const { page } = Astro.props as { page: { data: BlogType[] } };
               })
               .slice(0, 11)}
             url={`/posts/${blog.data.slug}`}
-            tags={blog.data.tags}
           />
         </li>
       ))

@@ -10,8 +10,8 @@ export interface Props {
 
 const {
   title = "Ayush (iddev)",
-  description = "Personal home page of iddev.",
-  author = "Ayush",
+  description = "Personal home page of Ayush (iddev).",
+  author = "Ayush Bardhan Tripathy",
   canonicalURL = new URL(Astro.url.pathname, Astro.url),
   pubDate,
 } = Astro.props;
@@ -28,7 +28,7 @@ const {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Ryze" />
+<meta property="og:site_name" content="iddev" />
 
 <meta property="twitter:card" content="summary_large_image" />
 <meta property="twitter:url" content={canonicalURL} />

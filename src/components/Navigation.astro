@@ -1,49 +1,21 @@
 ---
-import IconTopRight from "../assets/icons/arrow-top-right.svg";
+const path = Astro.url.pathname;
+const isActive = (base: string) => path === base || path.startsWith(`${base}/`);
+
+const links = [
+  { href: "/", label: "home", active: path === "/" },
+  { href: "/projects", label: "projects", active: isActive("/projects") },
+  { href: "/posts/1", label: "posts", active: isActive("/posts") },
+  { href: "/tags/lists/1", label: "lists", active: isActive("/tags/lists") },
+];
 ---
 
-<nav class="flex items-center justify-center gap-4">
-  <a
-    href="/"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/home") ? "text-accent" : "",
-    ]}>home</a
-  >
-  <a
-    href="/projects"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/projects") ? "text-accent" : "",
-    ]}>projects</a
-  >
-  <!-- <a
-    href="/research"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/research") ? "text-accent" : "",
-    ]}>research</a
-  > -->
-  <a
-    href="/posts/1"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/posts") ? "text-accent" : "",
-    ]}>posts</a
-  >
-  <a
-    href="/tags/lists/1"
-    class:list={[
-      "navigation animation",
-      Astro.url.pathname.startsWith("/tags/lists") ? "text-accent" : "",
-    ]}>lists</a
-  >
-  <!-- <a
-    href="/Ayush Bardhan Tripathy.pdf"
-    class="navigation animation flex"
-    target="_blank"
-  >
-    cv
-    <IconTopRight class="relative top-1 size-4" />
-  </a> -->
+<nav aria-label="Primary" class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-6">
+  {
+    links.map(({ href, label, active }) => (
+      <a href={href} class="navigation" aria-current={active ? "page" : undefined}>
+        {label}
+      </a>
+    ))
+  }
 </nav>

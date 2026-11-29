@@ -1,16 +1,13 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-// import Introduction from "../components/Introduction.astro";
-import Featured from "../components/Featured.astro";
 ---
 
 <BaseLayout>
-  <div
-    class="flex min-h-screen flex-col justify-between text-justify md:w-[70%]"
-  >
-    Hi, I am Ayush (iddev). I am a programmer who likes to work on low-level
-    things like languages, algorithms, OS/Desktop components.
-
-    <p class="pb-2 opacity-20">You have found a secret :o</p>
-  </div>
+  <section class="max-w-prose space-y-5">
+    <p class="text-lg leading-relaxed text-muted">
+      Hi, I am Ayush (iddev). I am a programmer who likes to work on low-level
+      things like languages, algorithms, OS/Desktop components.
+    </p>
+    <p class="text-sm text-faint">You have found a secret :o</p>
+  </section>
 </BaseLayout>

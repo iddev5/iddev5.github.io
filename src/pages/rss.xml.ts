@@ -13,8 +13,8 @@ export async function GET(context: APIContext) {
   const blogs: BlogType[] = await getCollection("blogs");
   return rss({
     // stylesheet: "/pretty-feed-v3.xsl",
-    title: "Ryze",
-    description: "Static minimal astro blog starter",
+    title: "Ayush (iddev)",
+    description: "Posts by Ayush Bardhan Tripathy",
     site: context.site,
     trailingSlash: false,
     items: blogs.map((blog: BlogType) => ({
@@ -22,7 +22,7 @@ export async function GET(context: APIContext) {
       description: blog.data.description,
       pubDate: blog.data.date,
       author: blog.data.author,
-      link: `/${blog.data.slug}`,
+      link: `/posts/${blog.data.slug}`,
     })),
   });
 }

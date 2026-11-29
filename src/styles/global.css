@@ -3,79 +3,70 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* FONTS */
-/* @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 400 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/fonts/ibm-plex-mono.woff2") format("woff2");
-  font-weight: 400 500;
-  font-display: swap;
-} */
-
-/* COLOR SCHEME */
-.dark {
-  --background: #050816;
-  --foreground: var(--color-zinc-200);
-  --accent: var(--color-yellow-500);
-}
-
+:root,
 .light {
-  --background: var(--color-gray-100);
-  --foreground: var(--color-gray-800);
-  --accent: var(--color-red-500);
+  color-scheme: light;
+  --background: #fafafa;
+  --surface: #ffffff;
+  --foreground: #18181b;
+  --muted: #52525b;
+  --faint: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #3f3f46;
+  --accent-foreground: #fafafa;
+  --scrollbar: #d4d4d8;
 }
 
-/* CODE BLOCK */
-.light {
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-light) !important;
-    background-color: var(--shiki-light-bg) !important;
-    /* font-style: var(--shiki-light-font-style) !important;
-    font-weight: var(--shiki-light-font-weight) !important;
-    text-decoration: var(--shiki-light-text-decoration) !important; */
-  }
-}
 .dark {
-  .astro-code,
-  .astro-code span {
-    color: var(--shiki-dark) !important;
-    background-color: var(--shiki-dark-bg) !important;
-    /* font-style: var(--shiki-dark-font-style) !important;
-    font-weight: var(--shiki-dark-font-weight) !important;
-    text-decoration: var(--shiki-dark-text-decoration) !important; */
-  }
+  color-scheme: dark;
+  --background: #09090b;
+  --surface: #121214;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --faint: #71717a;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #e4e4e7;
+  --accent-foreground: #09090b;
+  --scrollbar: #3f3f46;
 }
 
-/* INIT TAILWIND THEME */
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
 
-  --font-sans: "Space Grotesk Variable";
-  --font-mono: "IBM Plex Mono";
+  --font-sans: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 /* BASE STYLING */
 @layer base {
-  /* layouts */
   html {
-    @apply bg-background text-foreground selection:bg-accent selection:text-background overflow-y-scroll scroll-smooth antialiased;
+    @apply bg-background text-foreground font-sans antialiased;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
+
   body {
-    --z-old: 1;
-    --z-new: 2;
+    min-height: 100svh;
   }
-  .dark {
-    --z-old: 2;
-    --z-new: 1;
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: var(--color-accent-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
   }
 
   button:not(:disabled) {
@@ -85,8 +76,14 @@
 
 /* SCROLLBAR STYLING */
 @layer base {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-scrollbar) transparent;
+  }
+
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
@@ -94,15 +91,51 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background-color: var(--color-foreground);
+    background-color: var(--color-scrollbar);
+    border: 2px solid var(--color-background);
+    border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background-color: var(--color-accent);
+    background-color: var(--color-faint);
   }
 }
 
-/* THEME TRANSITION */
+/* CODE BLOCKS
+   Shiki keeps token hierarchy by lightness; grayscale removes the hues. */
+@layer base {
+  .astro-code {
+    filter: grayscale(1);
+  }
+}
+
+.light {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-light) !important;
+    background-color: var(--shiki-light-bg) !important;
+  }
+}
+
+.dark {
+  .astro-code,
+  .astro-code span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
+
+/* THEME TRANSITION (used by the optional ThemeToggle) */
+html {
+  --z-old: 1;
+  --z-new: 2;
+}
+
+html.dark {
+  --z-old: 2;
+  --z-new: 1;
+}
+
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
@@ -112,6 +145,13 @@
 ::view-transition-old(root) {
   z-index: var(--z-old);
 }
+
 ::view-transition-new(root) {
   z-index: var(--z-new);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

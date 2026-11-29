@@ -43,16 +43,9 @@ const projects = [
 ];
 ---
 
-<BaseLayout>
-  <div class="flex justify-center">
-    <div class="">
-      <div class="flex items-center gap-8">
-        <a href="/posts/1" class="heading">Projects</a>
-      </div>
-
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-        {projects.map((proj) => <ProjectCard {...proj} />)}
-      </div>
-    </div>
+<BaseLayout title="Projects">
+  <h1 class="page-title">Projects</h1>
+  <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    {projects.map((proj) => <ProjectCard {...proj} />)}
   </div>
 </BaseLayout>
