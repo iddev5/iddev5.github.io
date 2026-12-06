@@ -18,7 +18,7 @@ I have been using SDL since a long time starting with SDL2. One of the best lear
 
 <br />
 
-A little back story about SDL. It was created by Sam Lantinga at Valve, your favourite game company, the baby of Lord Gaben and the creators of Steam. They seem to use it extensively internally. In fact if you publish your SDL game on steam, they take the responsibility to patch the SDL version for you so that you don't have to worry about bugs or performance improvements. But wait... won't that break your games? That's where SDL's amazing backward compatibility comes into play. Within a major version, not only is it API compatible but also ABI compatible. On top of that when SDL moved from version 1.2 to 2, they provided a compatibility library which implemented the 1.2 API by using SDL2.
+A little back story about SDL. It was created by Sam Lantinga at Loki Softwares, the pioneer of porting games to Linux. Now he's at Valve, your favourite game company, the baby of Lord Gaben and the creators of Steam. They seem to use it extensively internally. In fact if you publish your SDL game on steam, they take the responsibility to patch the SDL version for you so that you don't have to worry about bugs or performance improvements. But wait... won't that break your games? That's where SDL's amazing backward compatibility comes into play. Within a major version, not only is it API compatible but also ABI compatible. On top of that when SDL moved from version 1.2 to 2, they provided a compatibility library which implemented the 1.2 API by using SDL2.
 
 <br />
 
